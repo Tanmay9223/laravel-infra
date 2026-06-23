@@ -24,12 +24,10 @@ class BasicHelper
     const DEMO = '0';
     const LIVE = '1';
 
-    const INCRYPTION_KEY = "SkYt0iR-8213Gt1!!";
-
     public static function encryptData($plainText)
     {
         try {
-            $secretKey = self::INCRYPTION_KEY; 
+            $secretKey = env('API_ENCRYPTION_KEY', config('app.key'));
             $key = hex2bin(hash('sha256', $secretKey)); // 32-byte key
 
             $iv = random_bytes(16); // 16-byte IV for AES-256-CBC
@@ -59,7 +57,7 @@ class BasicHelper
     public static function decryptData($encrypted) {
         try {
 
-            $secretKey = self::INCRYPTION_KEY; //same constant as used in encryptData
+            $secretKey = env('API_ENCRYPTION_KEY', config('app.key')); //same as used in encryptData
             $key = hex2bin(hash('sha256', $secretKey));
 
             // Split IV and Ciphertext
