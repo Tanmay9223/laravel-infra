@@ -153500,16 +153500,23 @@ class LocationSeeder extends Seeder
         ];
 
 
-        foreach ($countries as $key => $value) {
-            Country::create($value);
+        $now = now();
+        $addTimestamps = function($item) use ($now) {
+            $item['created_at'] = $now;
+            $item['updated_at'] = $now;
+            return $item;
+        };
+
+        foreach (array_chunk($countries, 1000) as $chunk) {
+            Country::insert(array_map($addTimestamps, $chunk));
         }
 
-        foreach ($states as $key => $value) {
-            States::create($value);
+        foreach (array_chunk($states, 1000) as $chunk) {
+            States::insert(array_map($addTimestamps, $chunk));
         }
 
-        foreach ($cities as $key => $value) {
-            City::create($value);
+        foreach (array_chunk($cities, 1000) as $chunk) {
+            City::insert(array_map($addTimestamps, $chunk));
         }
     }
 }
