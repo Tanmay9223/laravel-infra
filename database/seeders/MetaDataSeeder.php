@@ -189,17 +189,17 @@ class MetaDataSeeder extends Seeder
 
             try {
                 if(Schema::hasTable('tab_parameters') && Schema::hasTable('meta_data_lists')){
-                    foreach ($meta_data_list as $key => $value) {
-                        $this->metaData( $value);
-                    }
+                    $now = now();
+                    $meta_data_list = array_map(function ($item) use ($now) {
+                        $item['created_at'] = $now;
+                        $item['updated_at'] = $now;
+                        return $item;
+                    }, $meta_data_list);
+
+                    MetaDataList::insert($meta_data_list);
                 }
             } catch (\Exception $e) {
                 Log::error($e->getMessage());
             }
-    }
-
-    private function metaData($data) {
-        $metadata = MetaDataList::create($data);
-        return $metadata;
     }
 }
